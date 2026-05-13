@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="ro"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Arborete Exotic - Ghidul Plantelor</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#fcf9f8",
+                    "on-primary-container": "#83a69c",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e4e2e1",
+                    "tertiary-container": "#363726",
+                    "surface-container": "#f0eded",
+                    "secondary-container": "#fedcbe",
+                    "primary-container": "#1a3c34",
+                    "on-background": "#1b1c1c",
+                    "inverse-primary": "#aacec3",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#291806",
+                    "outline-variant": "#c1c8c4",
+                    "on-secondary-container": "#796048",
+                    "on-tertiary-fixed": "#1b1d0e",
+                    "on-primary-fixed": "#00201a",
+                    "primary": "#01261f",
+                    "primary-fixed-dim": "#aacec3",
+                    "inverse-on-surface": "#f3f0f0",
+                    "surface-container-high": "#eae7e7",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#474836",
+                    "tertiary-fixed-dim": "#c8c8b0",
+                    "on-primary-fixed-variant": "#2b4d44",
+                    "surface-tint": "#43655c",
+                    "on-surface-variant": "#414846",
+                    "outline": "#717976",
+                    "inverse-surface": "#303030",
+                    "on-secondary-fixed-variant": "#59422c",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface": "#1b1c1c",
+                    "secondary-fixed-dim": "#e1c1a4",
+                    "surface": "#fcf9f8",
+                    "tertiary": "#202212",
+                    "surface-container-highest": "#e4e2e1",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#c5eadf",
+                    "surface-dim": "#dcd9d9",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary": "#725a42",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#9fa08a",
+                    "secondary-fixed": "#fedcbe",
+                    "tertiary-fixed": "#e4e4cc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "section-gap": "80px",
+                    "margin-desktop": "48px",
+                    "margin-mobile": "20px",
+                    "sidebar-width": "280px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Montserrat"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Montserrat"],
+                    "headline-lg-mobile": ["Montserrat"],
+                    "headline-lg": ["Montserrat"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .botanical-card-hover:hover img {
+            transform: scale(1.05);
+        }
+        .custom-shadow {
+            box-shadow: 0px 10px 30px rgba(26, 60, 52, 0.05);
+        }
+        .sidebar-active {
+            color: #ffffff;
+            font-weight: 700;
+            border-left: 2px solid #fedcbe;
+            background-color: rgba(26, 60, 52, 0.2);
+            padding-left: 1rem;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-primary flex flex-col py-margin-desktop space-y-gutter z-50 overflow-y-auto">
+<div class="px-gutter mb-8">
+<h1 class="font-headline-lg text-headline-lg text-on-primary-fixed tracking-tight">Arborete</h1>
+<p class="text-on-primary-fixed-variant text-label-sm uppercase tracking-widest mt-1">Ghidul Plantelor Exotice</p>
+</div>
+<nav class="flex flex-col space-y-2">
+<a class="sidebar-active text-on-primary-fixed-variant font-body-md pl-4 py-2 hover:pl-6 transition-all duration-300 flex items-center gap-3" href="#Introducere">
+<span class="material-symbols-outlined" data-icon="eco">eco</span>
+                Introducere
+            </a>
+<a class="text-on-primary-fixed-variant font-body-md pl-4 py-2 hover:pl-6 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 transition-all duration-300 flex items-center gap-3" href="#Baobab">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+                Baobab
+            </a>
+<a class="text-on-primary-fixed-variant font-body-md pl-4 py-2 hover:pl-6 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 transition-all duration-300 flex items-center gap-3" href="#Orhideea-de-Vanilie">
+<span class="material-symbols-outlined" data-icon="local_florist">local_florist</span>
+                Orhideea de Vanilie
+            </a>
+<a class="text-on-primary-fixed-variant font-body-md pl-4 py-2 hover:pl-6 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 transition-all duration-300 flex items-center gap-3" href="#Arborele-de-Scortisoara">
+<span class="material-symbols-outlined" data-icon="forest">forest</span>
+                Arborele de Scorțișoară
+            </a>
+<a class="text-on-primary-fixed-variant font-body-md pl-4 py-2 hover:pl-6 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 transition-all duration-300 flex items-center gap-3" href="#Arborele-de-Piper">
+<span class="material-symbols-outlined" data-icon="spa">spa</span>
+                Arborele de Piper
+            </a>
+<a class="text-on-primary-fixed-variant font-body-md pl-4 py-2 hover:pl-6 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 transition-all duration-300 flex items-center gap-3" href="#Sequoia">
+<span class="material-symbols-outlined" data-icon="nature_people">nature_people</span>
+                Sequoia
+            </a>
+<a class="text-on-primary-fixed-variant font-body-md pl-4 py-2 hover:pl-6 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 transition-all duration-300 flex items-center gap-3" href="#Plante-Aromatice">
+<span class="material-symbols-outlined" data-icon="nutrition">nutrition</span>
+                Plante Aromatice
+            </a>
+<a class="text-on-primary-fixed-variant font-body-md pl-4 py-2 hover:pl-6 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 transition-all duration-300 flex items-center gap-3" href="#Origini">
+<span class="material-symbols-outlined" data-icon="public">public</span>
+                Origini Globale
+            </a>
+<a class="text-on-primary-fixed-variant font-body-md pl-4 py-2 hover:pl-6 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 transition-all duration-300 flex items-center gap-3" href="#Ingrijire">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+                Ghid de Îngrijire
+            </a>
+<a class="text-on-primary-fixed-variant font-body-md pl-4 py-2 hover:pl-6 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 transition-all duration-300 flex items-center gap-3" href="#Stiati-Ca">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+                Știați Că?
+            </a>
+</nav>
+<div class="mt-auto px-gutter pt-8">
+<div class="w-full h-px bg-on-primary-fixed-variant/20 mb-6"></div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-primary font-bold">AS</div>
+<div>
+<p class="text-on-primary font-bold text-label-sm">Sigla Arborete</p>
+<p class="text-on-primary-fixed-variant text-[10px]">Ediția Botanică 2024</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-background/80 backdrop-blur-md border-b border-outline-variant flex justify-between items-center px-gutter z-40">
+<h2 class="hidden md:block font-headline-md text-headline-md text-primary">Arborete Exotic</h2>
+<div class="flex items-center space-x-6">
+<div class="relative flex items-center">
+<input class="bg-transparent border-b border-primary py-1 px-2 focus:border-secondary outline-none text-body-md transition-colors duration-200" placeholder="Caută specii..." type="text"/>
+<span class="material-symbols-outlined text-primary absolute right-0" data-icon="search">search</span>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-on-surface-variant hover:text-secondary transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-16 min-h-screen">
+<div class="max-w-6xl mx-auto px-gutter py-section-gap space-y-section-gap">
+<!-- Introducere Section -->
+<section class="grid grid-cols-12 gap-gutter items-center scroll-mt-24" id="Introducere">
+<div class="col-span-12 md:col-span-7 space-y-6">
+<span class="text-label-sm font-label-sm text-secondary uppercase tracking-widest">Explorare Botanică</span>
+<h2 class="font-display-lg text-display-lg text-primary">Introducere în Lumea Plantelor Exotice</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        Plantele exotice reprezintă bijuteriile coroanei biodiversității terestre, oferind o fereastră spre ecosisteme îndepărtate și adaptări biologice fascinante. De la pădurile tropicale umede până la deșerturile aride, aceste specii au evoluat pentru a supraviețui în condiții extreme, dezvoltând forme, culori și mecanisme de apărare care sfidează imaginația.
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant italic">
+                        Această colecție digitală este dedicată pasionaților de horticultură și cercetătorilor care caută să înțeleagă complexitatea structurilor vegetale non-native.
+                    </p>
+</div>
+<div class="col-span-12 md:col-span-5">
+<div class="relative overflow-hidden rounded-xl custom-shadow aspect-square">
+<img alt="Greenhouse Interior" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="A lush and dense interior of a professional botanical greenhouse filled with exotic tropical ferns and broad-leaf plants. Sunlight filters through the glass ceiling, creating long, soft shadows on the moist concrete paths. The atmosphere is humid and vibrant, with deep greens and emerald tones dominating the frame, reflecting a sophisticated and expert botanical study environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg32OmVPzXBQQvQHuvI65HgheDSyg2TOVDckdd20b1yUBAV_wslVSFdbNUclei_AfcJ5D_OSRqmOT2QfqkR8Oh3N5gjYCJLBzf8VZdPkG8crgyX8L48wPqxDtjbR77edR0l6DJaiD8Zk5PG-pEZSMsb1vXuwNTuaO-FSlC-OMc6WRaFw8Aqy6vBwBT3fv-vZY_h6-XyR4a31nhPoiULYAbmQKWLAaxKcyntR0YesF4yBC0UDfOVQ3IPy7UVbaFtgjjnaK2GdPPXQ"/>
+</div>
+</div>
+</section>
+<!-- Baobab Section -->
+<section class="scroll-mt-24" id="Baobab">
+<div class="grid grid-cols-12 gap-gutter">
+<div class="col-span-12 space-y-4 mb-8">
+<span class="text-label-sm font-label-sm text-secondary uppercase">MALVACEAE</span>
+<h2 class="font-display-lg text-display-lg text-primary">Baobab: Copacul Vieții</h2>
+</div>
+<div class="col-span-12 md:col-span-4 h-[500px]">
+<img alt="Baobab Tree" class="w-full h-full object-cover rounded-xl custom-shadow" data-alt="A majestic, ancient Baobab tree standing alone in a vast African savanna during the golden hour. The trunk is massive and textured, glowing with orange and ochre light from the setting sun. The branches resemble roots reaching toward a clear, deep blue sky. The overall mood is one of timelessness and organic strength, perfectly capturing the arboretum aesthetic with high-definition clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyfYofwCoMRunejyeJO9Te--ezo4GxolS9FGmYIdNGxa2Ja2CWenqwPmHJeDcUH8C7CVWEJUkRyJhrrF6gWyt7rLLsU2R6Vo-iNsLOtU3S9PKcxhYk94o7swP5ZjACnGWJPwVddwIwwqvlr1n3ZEoP-8VvvdY-JAdFeXv6uVf5w-dDwEtBbM-qtiHMJWb9d90XqAFLKaX75aMikAi8OlqT3eT9HMyKJu7zBHnPtWjoo7D5ELFWDT6A2QhwbOp9kRyaTpoFrU728A"/>
+</div>
+<div class="col-span-12 md:col-span-8 bg-surface-container p-10 rounded-xl space-y-6">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                            Baobabul (Adansonia) este una dintre cele mai emblematice figuri ale peisajului african, cunoscut pentru silueta sa neobișnuită care pare a fi plantată invers. Acest gigant vegetal este capabil să stocheze cantități uriașe de apă în trunchiul său umflat, permițându-i să supraviețuiască secetelor severe care definesc mediul său natural. Trunchiul poate atinge diametre impresionante, servind ca un rezervor viu pentru ecosistemul înconjurător.
+                        </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Din punct de vedere botanic, baobabul este remarcabil pentru longevitatea sa, unele exemplare fiind estimate la peste 2.000 de ani. Florile sale mari și albe se deschid doar noaptea și sunt polenizate de lilieci, un exemplu fascinant de co-evoluție în regnul vegetal. Fructul, bogat în vitamina C, este adesea numit „super-aliment”, subliniind importanța sa nutrițională și culturală.
+                        </p>
+<div class="pt-6 border-t border-outline-variant">
+<h4 class="font-headline-md text-primary mb-4">Curiozități</h4>
+<ul class="space-y-3 list-none">
+<li class="flex items-start gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mt-2"></span>
+<p class="text-body-md">Trunchiul unui singur arbore poate stoca până la 120.000 de litri de apă.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mt-2"></span>
+<p class="text-body-md">Sunt numiți „copaci răsturnați” deoarece ramurile lor seamănă cu rădăcinile.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mt-2"></span>
+<p class="text-body-md">Scoarța este rezistentă la foc și se poate regenera dacă este deteriorată.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Orhideea de Vanilie Section -->
+<section class="scroll-mt-24" id="Orhideea-de-Vanilie">
+<div class="grid grid-cols-12 gap-gutter items-center">
+<div class="col-span-12 md:col-span-6 space-y-6 order-2 md:order-1">
+<span class="text-label-sm font-label-sm text-secondary uppercase">ORCHIDACEAE</span>
+<h2 class="font-display-lg text-display-lg text-primary">Orhideea de Vanilie</h2>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                            Vanilla planifolia este singura orhidee cultivată pe scară largă pentru scopuri industriale, fiind sursa aromei naturale de vanilie. Originară din Mexic, această plantă agățătoare necesită un suport fizic pentru a urca spre lumina baldachinului forestier. Florile sale sunt de un galben-verzui delicat și au o durată de viață extrem de scurtă, deschizându-se doar pentru câteva ore într-o singură zi.
+                        </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Procesul de polenizare este complex și, în afara habitatului său natural (unde este realizat de albinele Melipona), trebuie efectuat manual de către cultivatori. Această intervenție umană meticuloasă este motivul pentru care vanilia este a doua cea mai scumpă mirodenie din lume, după șofran. După polenizare, păstăile verzi se dezvoltă pe parcursul a 9 luni înainte de a fi recoltate și supuse unui proces laborios de fermentare.
+                        </p>
+<div class="pt-6">
+<h4 class="font-headline-md text-primary mb-4">Curiozități</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-4 bg-secondary-container/30 rounded-lg">
+<p class="text-body-md font-semibold text-primary">Recoltare manuală</p>
+<p class="text-label-sm text-on-surface-variant mt-1">Fiecare floare trebuie polenizată manual în dimineața în care se deschide.</p>
+</div>
+<div class="p-4 bg-secondary-container/30 rounded-lg">
+<p class="text-body-md font-semibold text-primary">Aromă întârziată</p>
+<p class="text-label-sm text-on-surface-variant mt-1">Păstăile verzi nu au niciun miros; aroma se dezvoltă doar după fermentare.</p>
+</div>
+<div class="col-span-full p-4 bg-secondary-container/30 rounded-lg">
+<p class="text-body-md font-semibold text-primary">Epifit natural</p>
+<p class="text-label-sm text-on-surface-variant mt-1">În natură, folosește copacii ca suport, dar își extrage nutrienții din aer și ploaie.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-6 order-1 md:order-2">
+<div class="relative rounded-xl overflow-hidden custom-shadow aspect-[4/5]">
+<img alt="Vanilla Orchid" class="w-full h-full object-cover" data-alt="A macro photograph of a Vanilla planifolia orchid flower in a tropical environment. The flower is a pale, creamy yellow-green with intricate internal structures. Dewdrops cling to the waxy petals. The background is a soft-focus blur of deep jungle greens, emphasizing the delicate and sophisticated beauty of the orchid. High-key lighting highlights the organic textures of the plant." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATxh8_cV3Exemi4NRPMCCgb-hLWdsJzCWmcBdZQrn_xYCUSc6RvBLen9R6ihSZPYxKCujh50vhyVisL81IfDBmD7Cp4EgiCk59zYTsL1ylD9bfZ1sLktwPEI4CPvcOYXquiyprhENiWey9etOx4muBM5fChHxzF4EpNScW6qLVBUT2XazEha_AjzTHEsPyahVoW7GCRjdpr3SLGf7c81SOly-wHXISXvRvA47V_4oevfjLQsc1IApo-4hKG62juQzyLktq6129Tw"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Arborele de Scorțișoară Section -->
+<section class="scroll-mt-24" id="Arborele-de-Scortisoara">
+<div class="bg-primary-container text-on-primary p-12 rounded-2xl custom-shadow grid grid-cols-12 gap-gutter items-center">
+<div class="col-span-12 md:col-span-5 mb-8 md:mb-0">
+<div class="h-[400px] rounded-lg overflow-hidden border-2 border-secondary-container/20">
+<img alt="Cinnamon Tree" class="w-full h-full object-cover" data-alt="A detailed shot of the bark and vibrant green leaves of a Cinnamon tree (Cinnamomum verum) in a sun-drenched grove. The sunlight catches the glossy texture of the leaves, showing their distinct venation. A portion of the bark is peeled back to reveal the warm, reddish-brown inner layers. The image is styled with a professional, earthy aesthetic, emphasizing the connection between the plant and the spice." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKginHh-mA83E2ZRoLVcQqptzodF17ii0hvf47JEXsCc_um14uEof_U2E-eod0JRyWgADVUmHyttwwT6YO2kf5ZErA5sYpibBobe21HmnLfm8D4_KOVtTM1ufnSNF00Y_8WwaoCeMerZ3POMVvQDQTD8LExXXtn4srYwgD_Yb72YQqA3cvLvK0biJQDYeatrrSQ7SgBgLDsz47TKac9SmiJnkCE-i184i0y8l9vDGhzZkxlloonLip8DBRBaSZjdbSO1iWnfy11g"/>
+</div>
+</div>
+<div class="col-span-12 md:col-span-7 space-y-6">
+<span class="text-label-sm font-label-sm text-secondary-fixed uppercase tracking-widest">LAURACEAE</span>
+<h2 class="font-display-lg text-display-lg text-on-primary">Arborele de Scorțișoară</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container leading-relaxed">
+                            Cinnamomum verum, cunoscut sub numele de scorțișoară adevărată sau de Ceylon, este un arbore mic, veșnic verde, a cărui scoarță interioară este recoltată pentru a crea una dintre cele mai iubite mirodenii din lume. Frunzele sale sunt ovate și lucioase, emanând un miros plăcut atunci când sunt strivite, iar arborele poate crește până la 15 metri înălțime dacă nu este tăiat.
+                        </p>
+<p class="font-body-md text-body-md text-on-primary-container/80">
+                            Procesul de producție este o artă în sine: ramurile tinere sunt tăiate, iar scoarța este prelucrată imediat. După îndepărtarea stratului exterior, scoarța interioară este răzuită în fâșii lungi care se rulează natural în timp ce se usucă la umbră. Rezultatul sunt acele „suluri” parfumate pe care le regăsim în bucătăriile noastre, apreciate pentru proprietățile lor antioxidante și antiinflamatorii.
+                        </p>
+<div class="pt-6 border-t border-on-primary-container/20">
+<h4 class="font-headline-md text-on-primary mb-4">Curiozități</h4>
+<ul class="space-y-2">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-sm" data-icon="check_circle">check_circle</span>
+<p class="text-body-md text-on-primary-container">În antichitate, era considerată mai prețioasă decât aurul.</p>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-sm" data-icon="check_circle">check_circle</span>
+<p class="text-body-md text-on-primary-container">Uleiul esențial extras din frunze are proprietăți antibacteriene puternice.</p>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-sm" data-icon="check_circle">check_circle</span>
+<p class="text-body-md text-on-primary-container">Arborele preferă solurile nisipoase și climatul tropical umed.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Arborele de Piper Section -->
+<section class="scroll-mt-24 grid grid-cols-12 gap-gutter" id="Arborele-de-Piper">
+<div class="col-span-12 md:col-span-8 space-y-6"><span class="text-label-sm font-label-sm text-secondary uppercase tracking-widest">PIPERACEAE</span><h2 class="font-display-lg text-display-lg text-primary">Arborele de Piper: Diversitatea Boabelor</h2><p class="font-body-lg text-body-lg text-on-surface leading-relaxed">Piper nigrum nu este un arbore propriu-zis, ci o liană lemnoasă tropicală care stă la baza uneia dintre cele mai fascinante diversități de arome din bucătăria mondială. Deși mulți consideră că tipurile de piper provin de la plante diferite, în realitate, piperul negru, alb, verde și roșu sunt toate fructele aceleiași plante, diferența fiind dată exclusiv de momentul recoltării și de procesul ulterior de prelucrare.</p><div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6"><div class="space-y-2"><h5 class="font-bold text-primary">Piper Negru</h5><p class="text-body-md text-on-surface-variant">Obținut din boabe culese neîncăpător, care sunt apoi uscate la soare până când învelișul devine negru și ridat.</p></div><div class="space-y-2"><h5 class="font-bold text-primary">Piper Alb</h5><p class="text-body-md text-on-surface-variant">Provine din boabe culese la maturitate deplină; învelișul exterior este îndepărtat prin înmuiere, lăsând doar sămânța interioară.</p></div><div class="space-y-2"><h5 class="font-bold text-primary">Piper Verde</h5><p class="text-body-md text-on-surface-variant">Boabe culese neîncăpător și conservate rapid în saramură sau prin liofilizare pentru a-și păstra culoarea și prospețimea.</p></div><div class="space-y-2"><h5 class="font-bold text-primary">Piper Roșu</h5><p class="text-body-md text-on-surface-variant">Reprezintă boabele complet coapte, recoltate cu grijă și conservate prin metode speciale pentru a-și menține nuanța vibrantă și aroma dulceagă.</p></div></div></div>
+<div class="col-span-12 md:col-span-4 flex flex-col gap-6">
+<div class="h-64 rounded-xl overflow-hidden custom-shadow">
+<img alt="Pepper Plant" class="w-full h-full object-cover" data-alt="A close-up shot of green, unripened pepper drupes hanging in clusters from a Piper nigrum vine. The large, heart-shaped leaves are a deep forest green, and small beads of moisture are visible on the surface. The lighting is diffused and natural, mimicking the understory of a tropical rainforest. The aesthetic is clean, sophisticated, and technically detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv9tvn_snMBnmBrgvvTubzt_70Klfn1_i73L4XPeQl8AsSWOCNhKvVe0yVdtS0utRcx6Gh1lkea6ZLQ_FD34jJURbZklXSPvm_hBBE9tgDLaplViU7hJqhGMFZZND0umqa5UvaQlEc7uKl7XG7ouG8zuRuNGIx-ZxbrHWpoO_jqYTsTqmhaKFevKF_q0IqzJhBH6NLzat6JjIFP_btwvNcLmMbhL8LQ-Oa_zqiPGJQGQB8yy7Wt9NlTjgeAcTQUqXkQrkDVgQqXA"/>
+</div>
+<div class="p-6 bg-surface-container-high rounded-xl">
+<h4 class="font-headline-md text-primary mb-3">Curiozități</h4>
+<ul class="space-y-4"><li class="text-label-sm font-semibold border-l-2 border-secondary pl-3">DIVERSITATE: Patru culori, o singură plantă (Piper nigrum).</li><li class="text-label-sm font-semibold border-l-2 border-secondary pl-3">SĂNĂTATE: Toate varietățile conțin piperină, care stimulează digestia și absorbția nutrienților.</li><li class="text-label-sm font-semibold border-l-2 border-secondary pl-3">GASTRONOMIE: Fiecare tip oferă un profil aromatic distinct, de la cel picant (negru) la cel delicat (verde).</li></ul>
+</div>
+</div>
+</section>
+<!-- Sequoia Section -->
+<section class="scroll-mt-24 space-y-12" id="Sequoia">
+<div class="text-center max-w-3xl mx-auto space-y-4">
+<span class="text-label-sm font-label-sm text-secondary uppercase tracking-widest">CUPRESSACEAE</span>
+<h2 class="font-display-lg text-display-lg text-primary">Sequoia: Gigantul Milenar</h2>
+<div class="w-24 h-1 bg-secondary-container mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="space-y-6">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                            Sequoia gigantea (Sequoiadendron giganteum) reprezintă superlativul regnului vegetal în termeni de volum și masivitate. Acești arbori colosali pot trăi peste 3.000 de ani, fiind martori tăcuți ai istoriei umane. Deși nu sunt „exotici” în sensul tropical, pentru exploratorul european sau asiatic, acești giganți din Sierra Nevada reprezintă o formă extremă de botanică.
+                        </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Structura lor este adaptată supraviețuirii: scoarța poate avea o grosime de până la 60 cm și este bogată în taninuri, ceea ce o face aproape imună la insecte și extrem de rezistentă la foc. Paradoxal, focul este esențial pentru reproducerea lor, deoarece căldura flăcărilor determină deschiderea conurilor și eliberarea semințelor, curățând în același timp solul de vegetația concurentă.
+                        </p>
+<div class="bg-surface-container-low p-8 rounded-xl border border-outline-variant italic">
+                            "Nimic nu este mai revelator pentru măreția naturii decât momentul în care te afli la baza unui Sequoia, realizând că ești doar o clipă în viața acestui gigant."
+                        </div>
+</div>
+<div class="space-y-6">
+<div class="h-[350px] rounded-xl overflow-hidden custom-shadow">
+<img alt="Sequoia Forest" class="w-full h-full object-cover" data-alt="A low-angle shot looking up at the towering trunks of Sequoia trees in a foggy forest. The massive red trunks disappear into a thick, mystical mist. Soft, ethereal light filters through the canopy. The scale is overwhelming, highlighting the verticality and grandeur of these ancient organisms. The color palette is composed of rich terra cottas, deep greens, and soft greys." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNYWzxLqbM6ObIrdaB35PerEQJTaOjREL_lI7WU2F_dNyBdT0fWAqgx9YqZinrtaaZUgREZSlzyBesFRs5QVIqF0UQBJvJanADHzejfqRq9T4bp3u0bgOt8dzD8xphoxPsYgngM8DOL0jrxAnGNsLguwOw-00lS1ifNXIgdweAgycGKbGoJIZPZBu8ph3hZYRdj_dfUCjcqfnh2g5btoiBFC1ox2ajIJozv25heLpTPbbeabN1V8wPMkv1Z0K6LcnzimPUzdiazg"/>
+</div>
+<div>
+<h4 class="font-headline-md text-primary mb-4">Curiozități</h4>
+<ul class="space-y-3">
+<li class="flex items-start gap-4 p-3 bg-white rounded shadow-sm hover:shadow-md transition-shadow">
+<span class="text-secondary font-bold">01</span>
+<p class="text-body-md font-medium text-on-surface">Cel mai mare exemplar, General Sherman, are un volum estimat de peste 1.400 de metri cubi.</p>
+</li>
+<li class="flex items-start gap-4 p-3 bg-white rounded shadow-sm hover:shadow-md transition-shadow">
+<span class="text-secondary font-bold">02</span>
+<p class="text-body-md font-medium text-on-surface">Rădăcinile lor nu sunt adânci, ci se întind pe suprafețe mari pentru a se interconecta cu alți arbori.</p>
+</li>
+<li class="flex items-start gap-4 p-3 bg-white rounded shadow-sm hover:shadow-md transition-shadow">
+<span class="text-secondary font-bold">03</span>
+<p class="text-body-md font-medium text-on-surface">Semințele sunt surprinzător de mici, asemănătoare cu fulgii de ovăz, în ciuda dimensiunii arborelui adult.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Plante Aromatice Section -->
+<section class="scroll-mt-24" id="Plante-Aromatice">
+<div class="grid grid-cols-12 gap-gutter items-center">
+<div class="col-span-12 md:col-span-6 space-y-6">
+<span class="text-label-sm font-label-sm text-secondary uppercase tracking-widest">AROMATICE &amp; CONDIMENTE</span>
+<h2 class="font-display-lg text-display-lg text-primary">Plante Aromatice Exotice</h2>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                            Dincolo de plantele decorative și arborii masivi, plantele aromatice exotice au modelat rutele comerciale și istoria culinară a lumii. Specii precum Anasonul Stelat (Illicium verum) și Cuișoarele (Syzygium aromaticum) oferă profiluri aromatice intense, derivate din compuși chimici complecși dezvoltați pentru a descuraja prădătorii sau a atrage polenizatori specifici.
+                        </p>
+<div class="space-y-4 mt-6">
+<div class="bg-surface-container p-4 rounded-lg">
+<h5 class="font-bold text-primary flex items-center gap-2"><span class="material-symbols-outlined text-secondary" data-icon="star">star</span> Anason Stelat</h5>
+<p class="text-body-md text-on-surface-variant mt-2">Cunoscut pentru forma sa stelată distinctivă, conține anetol, același compus care dă aroma specifică lemnului dulce. Este esențial în bucătăria asiatică și în amestecul „cinci arome”.</p>
+</div>
+<div class="bg-surface-container p-4 rounded-lg">
+<h5 class="font-bold text-primary flex items-center gap-2"><span class="material-symbols-outlined text-secondary" data-icon="local_fire_department">local_fire_department</span> Cuișoare</h5>
+<p class="text-body-md text-on-surface-variant mt-2">Sunt de fapt mugurii florali nedeschiși și uscați ai unui arbore veșnic verde din familia mirtaceelor. Conțin eugenol, un puternic anestezic și antiseptic natural.</p>
+</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-6">
+<div class="grid grid-cols-2 gap-4">
+<div class="h-48 rounded-xl overflow-hidden custom-shadow mt-8">
+<img alt="Star Anise" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApbSt-3ohIJBwP5JStrGEfr3XTBjA8fP8pIvAc2EGdw1ef1b54tc6bc4YlBA4l40w3gD778-8wtmXn8BP9f8hwheVG11JIseDIpbCE1Uo7-HGf5ROqEhrIAZAV4Y7e-53lG_NK9uVoNiJJYbqBMvKO4KCtmuG4mbayrtr5oXzvUEXrc23U1uVf3vjDwVYCelEFDBIDzvIDHMTMiiqghrVdJ6UUHlehPnExONYwWOUidd3SQpwjzrBEVUsexWFvR4qxzzorX0tIPA"/>
+</div>
+<div class="h-48 rounded-xl overflow-hidden custom-shadow mb-8">
+<img alt="Cloves" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ8B6UVwgIaKcjg9fIFJ9YlSxSBrYN1TtA8AcA_cM5SpErwzcXjnkPLRchmAesFjXmzwpVHxKomlwU7_eK3I-h_9vrhOxpDz2Fz9LOv6mlkCZyysOXJcYuBeFNPj6nnmY7EtjdI9E_KdueZyK8rxt3ETvduEgm-iltqVpJeNkp89gsTsy4Ciom9XpxH4CMNi9WhNln5gT3RvjMVG8xkH2mstILSCSTj1CiHa6p1vdknx_wUNmtcuaC8rqS5Yi0UNuZR3T8-9_Zbw"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Origini Globale Section -->
+<section class="scroll-mt-24 bg-surface-container-high p-12 rounded-2xl" id="Origini">
+<div class="text-center max-w-3xl mx-auto space-y-4 mb-10">
+<span class="text-label-sm font-label-sm text-secondary uppercase tracking-widest">GEOGRAFIE BOTANICĂ</span>
+<h2 class="font-display-lg text-display-lg text-primary">Origini Globale</h2>
+<p class="text-body-lg text-on-surface-variant">Descoperiți regiunile native care au dat naștere acestor minuni botanice, fiecare oferind condiții climatice unice.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface p-6 rounded-xl custom-shadow flex flex-col items-center text-center space-y-3">
+<span class="material-symbols-outlined text-4xl text-secondary" data-icon="south_america">south_america</span>
+<h4 class="font-headline-md text-primary">America</h4>
+<p class="text-body-md text-on-surface-variant"><strong>Orhideea de Vanilie:</strong> Mexic și America Centrală.<br/><strong>Sequoia:</strong> Coasta de vest a Americii de Nord.</p>
+</div>
+<div class="bg-surface p-6 rounded-xl custom-shadow flex flex-col items-center text-center space-y-3">
+<span class="material-symbols-outlined text-4xl text-secondary" data-icon="africa">africa</span>
+<h4 class="font-headline-md text-primary">Africa</h4>
+<p class="text-body-md text-on-surface-variant"><strong>Baobab:</strong> Savanele din Africa subsahariană și Madagascar.</p>
+</div>
+<div class="bg-surface p-6 rounded-xl custom-shadow flex flex-col items-center text-center space-y-3">
+<span class="material-symbols-outlined text-4xl text-secondary" data-icon="asia">asia</span>
+<h4 class="font-headline-md text-primary">Asia</h4>
+<p class="text-body-md text-on-surface-variant"><strong>Scorțișoară:</strong> Sri Lanka și India.<br/><strong>Piper:</strong> Coasta Malabar, India.</p>
+</div>
+</div>
+</section>
+<!-- Ghid de Îngrijire Section -->
+<section class="scroll-mt-24" id="Ingrijire">
+<div class="grid grid-cols-12 gap-gutter items-center">
+<div class="col-span-12 md:col-span-4 bg-primary text-on-primary p-8 rounded-xl h-full flex flex-col justify-center space-y-6">
+<h2 class="font-headline-lg text-headline-lg">Ghid de Îngrijire</h2>
+<p class="font-body-md text-on-primary-container">Adaptarea plantelor exotice la medii non-native necesită o înțelegere profundă a nevoilor lor de mediu originale.</p>
+<span class="material-symbols-outlined text-6xl text-secondary-container opacity-50" data-icon="local_florist">local_florist</span>
+</div>
+<div class="col-span-12 md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="border border-outline-variant p-6 rounded-xl hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-secondary" data-icon="humidity_high">humidity_high</span>
+<h4 class="font-bold text-primary">Umiditate</h4>
+</div>
+<p class="text-body-md text-on-surface-variant">Majoritatea plantelor tropicale (precum Orhideea) necesită umiditate relativă ridicată (60-80%). Folosiți tăvi cu pietriș și apă sau umidificatoare de cameră.</p>
+</div>
+<div class="border border-outline-variant p-6 rounded-xl hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-secondary" data-icon="light_mode">light_mode</span>
+<h4 class="font-bold text-primary">Lumină</h4>
+</div>
+<p class="text-body-md text-on-surface-variant">Oferiți lumină puternică, dar indirectă. Lumina directă a soarelui poate arde frunzele plantelor adaptate la etajul inferior al pădurii (precum Piperul).</p>
+</div>
+<div class="border border-outline-variant p-6 rounded-xl hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-secondary" data-icon="thermostat">thermostat</span>
+<h4 class="font-bold text-primary">Temperatură</h4>
+</div>
+<p class="text-body-md text-on-surface-variant">Mențineți temperaturi constante între 18°C și 25°C. Evitați curenții de aer rece și fluctuațiile bruște, care pot cauza căderea frunzelor.</p>
+</div>
+<div class="border border-outline-variant p-6 rounded-xl hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-secondary" data-icon="science">science</span>
+<h4 class="font-bold text-primary">Sol &amp; Nutrienți</h4>
+</div>
+<p class="text-body-md text-on-surface-variant">Utilizați substraturi bine drenate. Epifitele necesită amestecuri de scoarță, în timp ce altele preferă soluri bogate în materie organică. Fertilizați diluat, mai ales în perioada de creștere.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Știați Că Section -->
+<section class="scroll-mt-24 space-y-10" id="Stiati-Ca">
+<div class="text-center">
+<h2 class="font-display-lg text-display-lg text-primary">Știați Că?</h2>
+<p class="text-body-lg text-on-surface-variant mt-2">Curiozități fascinante din lumea botanică</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="flip-card h-64 cursor-pointer">
+<div class="flip-card-inner">
+<div class="flip-card-front bg-surface-container rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-md border border-outline-variant/30">
+<span class="material-symbols-outlined text-5xl text-primary mb-4" data-icon="compost">compost</span>
+<h4 class="font-headline-md text-primary">Misterul Vaniliei</h4>
+<p class="text-sm text-secondary font-bold mt-2">Rotește pentru a afla</p>
+</div>
+<div class="flip-card-back bg-primary text-on-primary rounded-xl p-6 flex items-center justify-center text-center shadow-md">
+<p class="font-body-md">Până în 1841, vanilia a putut fi cultivată doar în Mexic, deoarece polenizatorul ei natural, albina Melipona, trăia doar acolo. Un sclav de 12 ani, Edmond Albius, a descoperit metoda de polenizare manuală folosită și azi.</p>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flip-card h-64 cursor-pointer">
+<div class="flip-card-inner">
+<div class="flip-card-front bg-surface-container rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-md border border-outline-variant/30">
+<span class="material-symbols-outlined text-5xl text-primary mb-4" data-icon="local_fire_department">local_fire_department</span>
+<h4 class="font-headline-md text-primary">Arbori care iubesc focul</h4>
+<p class="text-sm text-secondary font-bold mt-2">Rotește pentru a afla</p>
+</div>
+<div class="flip-card-back bg-primary text-on-primary rounded-xl p-6 flex items-center justify-center text-center shadow-md">
+<p class="font-body-md">Fără incendii forestiere periodice, arborii Sequoia nu s-ar putea reproduce eficient. Căldura usucă conurile, eliberând semințele, iar focul curăță solul de competiție, creând patul germinativ perfect.</p>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="flip-card h-64 cursor-pointer">
+<div class="flip-card-inner">
+<div class="flip-card-front bg-surface-container rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-md border border-outline-variant/30">
+<span class="material-symbols-outlined text-5xl text-primary mb-4" data-icon="history_edu">history_edu</span>
+<h4 class="font-headline-md text-primary">Piperul ca Monedă</h4>
+<p class="text-sm text-secondary font-bold mt-2">Rotește pentru a afla</p>
+</div>
+<div class="flip-card-back bg-primary text-on-primary rounded-xl p-6 flex items-center justify-center text-center shadow-md">
+<p class="font-body-md">În Evul Mediu, piperul negru era atât de valoros încât era adesea folosit ca monedă de schimb, pentru a plăti chirii, taxe sau chiar răscumpărări. Expresia „scump ca piperul” își are originile în acea perioadă.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-highest pt-16 pb-8 px-gutter border-t border-outline-variant mt-20">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
+<div class="col-span-12 md:col-span-4">
+<h3 class="font-headline-md text-primary mb-4">Arborete Exotic</h3>
+<p class="text-body-md text-on-surface-variant mb-6">Conservator Botanica Digitală. Explorăm și documentăm frumusețea și complexitatea lumii vegetale exotice.</p>
+<div class="flex space-x-4">
+<a class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="public">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="share">share</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="photo_camera">photo_camera</span>
+</a>
+</div>
+</div>
+<div class="col-span-12 md:col-span-3">
+<h4 class="font-bold text-primary mb-4">Legături Utile</h4>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#Introducere">Despre Noi</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#Ingrijire">Ghiduri de Îngrijire</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Termeni și Condiții</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Politica de Confidențialitate</a></li>
+</ul>
+</div>
+<div class="col-span-12 md:col-span-5">
+<h4 class="font-bold text-primary mb-4">Abonează-te la Newsletter</h4>
+<p class="text-body-md text-on-surface-variant mb-4">Primește ultimele articole și ghiduri despre plante exotice direct în inbox-ul tău.</p>
+<form class="flex flex-col sm:flex-row gap-2">
+<input class="flex-grow px-4 py-2 rounded-lg border border-outline-variant bg-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary" placeholder="Adresa de email" type="email"/>
+<button class="px-6 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors font-medium whitespace-nowrap" type="button">Abonează-te</button>
+</form>
+</div>
+</div>
+<div class="max-w-6xl mx-auto pt-8 border-t border-outline-variant/50 text-center md:text-left flex flex-col md:flex-row justify-between items-center">
+<p class="text-body-md text-on-surface-variant">© 2024 Conservator Botanica Digitală. Proiect realizat de Gurău Ionuț si Ghioca Ștefan - Liceul Teoretic 'Panait Cerna' Brăila.</p>
+<div class="flex space-x-6 mt-4 md:mt-0 text-sm text-on-surface-variant">
+<span>Design Botanics</span>
+<span>Creat cu pasiune pentru natură</span>
+</div>
+</div>
+</footer>
+</main>
+<!-- FAB for Scroll to Top -->
+<a class="fixed bottom-8 right-8 w-14 h-14 bg-secondary text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-50" href="#Introducere">
+<span class="material-symbols-outlined" data-icon="expand_less">expand_less</span>
+</a>
+<script>
+        // Smooth Scrolling Logic
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ScrollSpy Logic
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('sidebar-active');
+                link.classList.add('hover:text-on-primary', 'hover:bg-on-primary-fixed-variant/10');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('sidebar-active');
+                    link.classList.remove('hover:text-on-primary', 'hover:bg-on-primary-fixed-variant/10');
+                }
+            });
+        });
+    </script>
+</body></html>
